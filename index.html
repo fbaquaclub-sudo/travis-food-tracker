@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta name="application-name" content="Travis Tigers Aquatics Food Tracker">
+<meta name="apple-mobile-web-app-title" content="Travis Tigers Food">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Travis Tigers Aquatics Food Tracker | Travis High School Swim &amp; Water Polo</title>
+<style>
+:root{
+  --navy:#000000;--purple:#AF272F;--orange:#FF9600;--green:#3FA535;--ink:#111111;--muted:#555555;
+  --cloud:#F5F5F5;--rule:#DADADA;--lorange:#FFF3E0;--lpurp:#FBE9EA;--lgreen:#E9F6E7;--white:#fff;
+  --head:"Bebas Neue","Oswald","Arial Narrow",Impact,"Helvetica Neue",Arial,sans-serif;
+  --body:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cloud);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--purple)}
+header.top{background:var(--navy);border-bottom:4px solid var(--purple);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+header.top img{height:46px;width:auto;display:block}
+header.top .t1{font-family:var(--head);font-size:26px;letter-spacing:1.5px;line-height:1;text-transform:uppercase}
+header.top .t1 b{color:#FF5A63;font-weight:inherit}
+header.top .t2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.85;margin-top:3px}
+main{max-width:640px;margin:0 auto;padding:12px}
+.view{display:none}.view.on{display:block}
+h2.sec{font-family:var(--head);font-weight:400;font-size:34px;letter-spacing:1px;margin:6px 0 2px;line-height:1.05;display:flex;align-items:center;gap:10px}
+h2.sec:before{content:"";width:8px;height:30px;border-radius:3px;background:var(--orange);flex:none}
+p.sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;margin:0 0 12px}
+.band{border-radius:14px;padding:14px;margin:0 0 12px;border-left:8px solid var(--orange)}
+.band h3{margin:0 0 4px;font-size:15px;letter-spacing:.8px;text-transform:uppercase;font-weight:800}
+.band .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+.b1{background:var(--lorange);border-color:var(--orange)}.b1 h3{color:#B96A00}
+.b2{background:var(--lpurp);border-color:var(--purple)}.b2 h3{color:var(--purple)}
+.b3{background:var(--lgreen);border-color:var(--green)}.b3 h3{color:#2C7A24}
+.b4{background:var(--cloud);border:1px solid var(--rule);border-left:8px solid var(--navy)}.b4 h3{color:var(--navy)}
+.b5{background:#fff;border:1px solid var(--rule);border-left:8px solid var(--purple)}.b5 h3{color:var(--purple)}
+.callout{background:var(--lgreen);border:1px solid var(--green);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+.callout b.h{display:block;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#2C7A24;margin-bottom:2px}
+.warn{background:var(--lorange);border:1px solid var(--orange);border-radius:12px;padding:10px 12px;margin:8px 0 0;font-size:13.5px}
+label.f{display:block;font-weight:700;font-size:13px;margin:0 0 4px;color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.row{margin:0 0 10px}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  width:100%;min-height:48px;font:inherit;font-size:17px;font-weight:600;color:var(--navy);background:#fff;
+  border:2px solid var(--rule);border-radius:10px;padding:8px 10px;appearance:none;-webkit-appearance:none}
+input[type=number]{-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
+textarea{min-height:90px;resize:vertical;font-weight:500}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(102,19,153,.18)}
+.unit{position:relative}.unit input{padding-right:42px}.unit span.u{position:absolute;right:12px;bottom:14px;font-size:13px;font-weight:700;color:var(--muted);pointer-events:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--rule);border-radius:10px;background:#fff;font-weight:800;font-size:15px;text-align:center;padding:4px}
+.seg input:checked+span.boy{background:var(--green);border-color:var(--green);color:#fff}
+.seg input:checked+span.girl{background:var(--purple);border-color:var(--purple);color:#fff}
+.seg input:focus-visible+span{box-shadow:0 0 0 3px rgba(102,19,153,.3)}
+.calc{font-size:15px;margin:6px 0}
+.calc .eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.res{display:inline-block;min-width:68px;text-align:center;background:#fff;border:2px solid var(--rule);border-radius:9px;padding:4px 8px;font-weight:800;color:var(--navy);font-size:17px}
+.res.big{background:var(--navy);color:#fff;border-color:var(--navy);min-width:90px}
+.res.empty{color:#9A9A9A;font-weight:600}
+.res.big.empty{color:#BBBBBB}
+.boygirl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.pill{border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px;color:#fff}
+.pill.g{background:var(--green)}.pill.p{background:var(--purple)}
+.targets{background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin:0 0 12px}
+.targets h3{margin:0 0 2px;font-family:var(--head);font-weight:400;font-size:26px;letter-spacing:1px}
+.targets .hint{font-size:12.5px;opacity:.85;margin:0 0 10px}
+.tile{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 4px;text-align:center}
+.tile .k{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;opacity:.85;font-weight:700}
+.tile .v{font-family:var(--head);font-size:30px;line-height:1.1;letter-spacing:.5px}
+.tile .v small{font-family:var(--body);font-size:12px;opacity:.8;margin-left:1px}
+.tile.c1 .v{color:#fff}.tile.c2 .v{color:#FFB3B8}.tile.c3 .v{color:#FFC266}.tile.c4 .v{color:#9EE093}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.orange{background:var(--purple);color:#fff}
+.btn.danger{background:#B3261E}
+.btn.full{width:100%}
+details{background:#fff;border:1px solid var(--rule);border-radius:14px;margin:0 0 10px;overflow:hidden}
+details>summary{list-style:none;cursor:pointer;min-height:54px;display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:800;font-size:16px}
+details>summary::-webkit-details-marker{display:none}
+details>summary:before{content:"";width:8px;height:26px;border-radius:3px;background:var(--c,var(--orange));flex:none}
+details>summary:after{content:"+";margin-left:auto;font-size:26px;font-weight:400;color:var(--muted);line-height:1}
+details[open]>summary:after{content:"\2212"}
+details .in{padding:0 14px 14px;font-size:14.5px}
+details .in p{margin:0 0 10px}
+details .in ul{margin:0 0 10px;padding-left:20px}details .in li{margin:0 0 6px}
+.small{font-size:13px;color:var(--muted)}
+table.food{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}
+table.food th{background:var(--cc,var(--navy));color:#fff;font-size:12px;padding:6px;text-align:center}
+table.food th:first-child{text-align:left;border-radius:8px 0 0 0}table.food th:last-child{border-radius:0 8px 0 0}
+table.food td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:center}
+table.food td:first-child{text-align:left}
+table.food tr:nth-child(even) td{background:var(--cloud)}
+.idea{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:#fff}
+.idea h4{margin:0;font-size:15px}.idea .t{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.idea .g{font-size:12.5px;font-weight:800;color:var(--cc,var(--purple));margin-top:4px}
+.idea .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--cc,var(--purple));color:#fff;font-size:13px;align-items:center;justify-content:center;margin-right:6px;font-weight:800}
+.daybar{position:sticky;top:0;z-index:20;background:var(--cloud);padding:8px 12px 6px;margin:0 -12px 8px;border-bottom:1px solid var(--rule)}
+.daynav{display:flex;align-items:center;gap:8px}
+.daynav .btn{min-height:44px;min-width:56px;padding:6px 12px}
+.daynav .cur{flex:1;text-align:center;font-family:var(--head);font-size:34px;letter-spacing:1px;line-height:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chip{flex:none;min-width:46px;min-height:44px;border-radius:10px;border:2px solid var(--rule);background:#fff;color:var(--navy);font:inherit;font-weight:800;font-size:15px;position:relative;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.has:after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.meal{background:#fff;border:1px solid var(--rule);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.meal .mh{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;color:#fff;font-weight:800;letter-spacing:1px;font-size:13px;text-transform:uppercase}
+.meal .mh .cal{background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;font-size:13px;letter-spacing:0;text-transform:none}
+.meal .mb{padding:10px 12px 12px}
+.meal .mb label.f{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.m0 .mh{background:var(--orange);color:var(--navy)}.m1 .mh{background:var(--green)}.m2 .mh{background:var(--purple)}.m3 .mh{background:var(--navy)}.m4 .mh{background:#7A1A20}
+table.tot{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;text-align:center;margin:0}
+table.tot th{font-size:11px;letter-spacing:.8px;text-transform:uppercase;padding:6px 2px;color:var(--muted)}
+table.tot td{padding:9px 2px;font-weight:800;border-top:1px solid var(--rule)}
+table.tot td:first-child,table.tot th:first-child{text-align:left;padding-left:12px;font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+table.tot td:last-child,table.tot th:last-child{padding-right:12px}
+table.tot td:first-child{width:27%}
+#c-act{font-size:14.5px;font-weight:700}
+table.tot tr.ou td{background:var(--lorange)}
+table.tot tr.tt td{background:var(--navy);color:#fff}
+.water{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.water label{position:relative;display:block}
+.water input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.water span{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--rule);border-radius:10px;font-weight:800;color:var(--muted);background:#fff;font-size:15px}
+.water input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.water input:checked+span:before{content:"\2713\00a0"}
+.water input:focus-visible+span{box-shadow:0 0 0 3px rgba(63,165,53,.35)}
+.wt{background:var(--lorange);border:1px solid var(--orange);border-radius:14px;padding:12px;margin:0 0 10px}
+.wt .hd{font-weight:800;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#B96A00}
+.wt .how{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.kv{background:#fff;border:2px solid var(--rule);border-radius:10px;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px;text-align:center}
+.kv .k{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.kv .v{font-size:19px;font-weight:800}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
+.stat .kv{min-height:64px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--body)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(20,40,75,.08)}
+nav.tabs button{min-height:62px;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border-top:4px solid transparent}
+nav.tabs button .ic{font-size:21px;line-height:1}
+nav.tabs button.on{color:var(--navy);border-top-color:var(--purple)}
+footer.fine{max-width:640px;margin:8px auto 0;padding:0 14px 16px;font-size:12px;color:var(--muted);text-align:center}
+footer.fine p{margin:0 0 8px}
+.saved{font-size:12px;color:var(--muted);text-align:right;min-height:16px}
+.modal{position:fixed;inset:0;background:rgba(20,40,75,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:18px;max-width:380px;width:100%}
+.modal h3{margin:0 0 6px;font-size:20px}
+.modal .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.modal .box.tall{max-height:88vh;overflow:auto}
+.welcome h3{font-family:var(--head);font-weight:400;font-size:32px;letter-spacing:1px;margin:0 0 4px;color:var(--navy)}
+.welcome ol,.welcome ul{margin:4px 0 8px;padding-left:20px;font-size:14.5px}.welcome li{margin:0 0 5px}
+.welcome .k{display:inline-block;background:var(--lorange);border:1px solid var(--orange);border-radius:999px;padding:1px 10px;font-weight:800;font-size:12.5px;color:#B96A00}
+.safe h4{margin:14px 0 4px;font-size:15px;color:var(--navy)}
+.safe .ph{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.safe .ph.ios{background:var(--cloud);border:1px solid var(--rule)}.safe .ph.and{background:var(--lgreen);border:1px solid var(--green)}
+.safe .ph b.t{display:block;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
+.safe ol{margin:4px 0 4px;padding-left:20px}.safe li{margin:0 0 4px}
+.banner{background:var(--lorange);border:2px solid var(--orange);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.banner b{display:block;margin-bottom:2px}
+.banner .btns{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:8px}
+.banner .btn{min-height:44px;font-size:14px}
+.okmsg{color:#2C7A24;font-weight:700;font-size:13.5px;margin-top:8px}.errmsg{color:#B3261E;font-weight:700;font-size:13.5px;margin-top:8px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <img alt="Travis High School Tigers" src="data:image/png;base64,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">
+  <div><div class="t1">Travis Tigers <b>Aquatics</b> Food Tracker</div><div class="t2">Swim &amp; Water Polo &middot; Fuel for the pool.</div></div>
+</header>
+
+<main>
+<div id="nostore" class="warn hide">Your browser is blocking saved data (private mode?). You can still use the tracker, but entries will be lost when you close this page.</div>
+
+<div id="bkbanner" class="banner hide" role="status"><b id="bk-title">Time to save a backup</b><span id="bk-text"></span>
+  <div class="btns"><button class="btn orange" id="bk-now">Save backup now</button><button class="btn ghost" id="bk-later">Remind me later</button></div></div>
+
+<section class="view on" id="v-calc">
+  <h2 class="sec">1. Find your numbers</h2>
+  <p class="sub">Five steps to your daily calories, protein, carbs and fat. It is an estimate (the Mifflin-St Jeor formula), so use it as a starting point and adjust with your coach, parent or doctor.</p>
+
+  <div class="callout"><b class="h">Boys and girls use the same math</b>
+  The only difference is Step 1 (BMR): boys add 5, girls subtract 161. Everything after that is the same: the activity multiplier, +/&minus;500 calories, 30% fat, and protein and carbs at a minimum of 1 g per lb of goal weight.</div>
+
+  <div class="card">
+    <div style="font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-size:13px;color:var(--muted);margin-bottom:8px">About you</div>
+    <div class="row"><label class="f" for="c-name">Name</label><input id="c-name" type="text" data-c="name" autocomplete="name" autocapitalize="words"></div>
+    <div class="grid2 row">
+      <div><label class="f" for="c-age">Age</label><input id="c-age" type="number" inputmode="numeric" min="0" max="99" step="1" data-c="age"></div>
+      <div><label class="f" id="sexlbl">I am a</label>
+        <div class="seg" role="radiogroup" aria-labelledby="sexlbl">
+          <label><input type="radio" name="sex" value="boy" data-c="sex"><span class="boy">Boy</span></label>
+          <label><input type="radio" name="sex" value="girl" data-c="sex"><span class="girl">Girl</span></label>
+        </div></div>
+    </div>
+    <div class="grid2 row">
+      <div class="unit"><label class="f" for="c-wt">Weight now</label><input id="c-wt" type="number" inputmode="decimal" min="0" step="any" data-c="wt"><span class="u">lb</span></div>
+      <div class="unit"><label class="f" for="c-gw">Goal weight</label><input id="c-gw" type="number" inputmode="decimal" min="0" step="any" data-c="gw"><span class="u">lb</span></div>
+    </div>
+    <div class="grid2">
+      <div class="unit"><label class="f" for="c-ft">Height (feet)</label><input id="c-ft" type="number" inputmode="numeric" min="0" max="8" step="1" data-c="ft"><span class="u">ft</span></div>
+      <div class="unit"><label class="f" for="c-in">Height (inches)</label><input id="c-in" type="number" inputmode="decimal" min="0" max="11.9" step="any" data-c="inch"><span class="u">in</span></div>
+    </div>
+    <div class="small" style="margin-top:6px">Total height: <b id="r-hin">&mdash;</b> inches</div>
+    <div id="young" class="warn hide"><b>About 12 and under: skip the calculator.</b> Eat regular meals of whole foods with a protein on every plate, and ask your doctor if you have questions.</div>
+  </div>
+
+  <div class="band b1"><h3>Step 1 &bull; Resting BMR</h3>
+    <p class="hint">Calories you burn just being alive.</p>
+    <div class="calc"><div class="eq">Weight now &divide; 2.2 = <span class="res empty" id="r-kg">&mdash;</span> kg</div></div>
+    <div class="calc"><div class="eq">Height &times; 2.54 = <span class="res empty" id="r-cm">&mdash;</span> cm</div></div>
+    <div class="calc"><div class="eq">(10 &times; kg) + (6.25 &times; cm) &minus; (5 &times; age) = <span class="res empty" id="r-bb">&mdash;</span></div></div>
+    <div class="boygirl"><span>then</span><span class="pill g">BOY: add 5</span><span class="pill p">GIRL: subtract 161</span></div>
+    <div class="calc"><div class="eq"><b>My BMR =</b> <span class="res big empty" id="r-bmr">&mdash;</span> calories a day</div></div>
+    <div id="sexmsg" class="small hide">Pick Boy or Girl above to finish Step 1.</div>
+  </div>
+
+  <div class="band b2"><h3>Step 2 &bull; Activity level</h3>
+    <p class="hint">Pick the one that fits your week, swim or water polo practice plus your other training.</p>
+    <label class="f" for="c-act">My level</label>
+    <select id="c-act" data-c="act">
+      <option value="1.375">1.375 Light (1-3 easy days)</option>
+      <option value="1.55">1.55 Moderate (3-5 workouts)</option>
+      <option value="1.725">1.725 Very active (hard training most days)</option>
+      <option value="1.9">1.9 Extra active (2-a-days)</option>
+    </select>
+    <div class="calc"><div class="eq">BMR &times; level = <span class="res empty" id="r-maint">&mdash;</span> maintenance</div></div>
+  </div>
+
+  <div class="band b3"><h3>Step 3 &bull; Your goal</h3>
+    <p class="hint">Grow: add 500. Stay the same: add 0. Lose: subtract 500 (only with a parent and doctor or dietitian; never below your BMR).</p>
+    <label class="f" for="c-goal">My goal</label>
+    <select id="c-goal" data-c="goal">
+      <option value="">Choose one</option>
+      <option value="+500">Grow (+500 calories)</option>
+      <option value="0">Stay the same (0)</option>
+      <option value="-500">Lose (-500, with parent and doctor)</option>
+    </select>
+    <div class="calc"><div class="eq"><b>DAILY CALORIES =</b> <span class="res big empty" id="r-daily">&mdash;</span></div></div>
+    <div id="losemsg" class="warn hide">Losing weight should only be done with a parent and a doctor or dietitian. Never eat below your BMR.</div>
+  </div>
+
+  <div class="band b4"><h3>Step 4 &bull; Fat (30% of your calories)</h3>
+    <div class="calc"><div class="eq">Daily calories &times; 0.30 = <span class="res empty" id="r-fc">&mdash;</span> fat calories</div></div>
+    <div class="calc"><div class="eq">&divide; 9 = <span class="res empty" id="r-fg">&mdash;</span> g fat</div></div>
+  </div>
+
+  <div class="band b5"><h3>Step 5 &bull; Protein and carbs (minimum 1 g per lb of goal weight)</h3>
+    <div class="calc"><div class="eq">Protein = goal weight in pounds = <span class="res empty" id="r-pg">&mdash;</span> g</div></div>
+    <div class="calc"><div class="eq">&times; 4 = <span class="res empty" id="r-pc">&mdash;</span> calories</div></div>
+    <div class="calc"><div class="eq">Daily calories &minus; fat calories &minus; protein calories = <span class="res empty" id="r-cc">&mdash;</span></div></div>
+    <div class="calc"><div class="eq">Carb calories &divide; 4 = <span class="res empty" id="r-cg">&mdash;</span> g carbs</div></div>
+    <div class="calc"><div class="eq">At least my goal weight in grams? <span class="res empty" id="r-ok">&mdash;</span></div></div>
+    <div id="floormsg" class="warn hide">The calories left over came to fewer carbs than 1 g per lb of goal weight, so your carbs are set to your goal weight in grams (the minimum).</div>
+  </div>
+
+  <div class="targets"><h3>My daily targets</h3><p class="hint">These fill in at the top of every food-log day.</p>
+    <div class="grid4">
+      <div class="tile c1"><div class="k">Calories</div><div class="v" id="t-cal">&mdash;</div></div>
+      <div class="tile c2"><div class="k">Protein</div><div class="v" id="t-pro">&mdash;</div></div>
+      <div class="tile c3"><div class="k">Carbs</div><div class="v" id="t-carb">&mdash;</div></div>
+      <div class="tile c4"><div class="k">Fat</div><div class="v" id="t-fat">&mdash;</div></div>
+    </div>
+    <div style="margin-top:12px"><button class="btn orange full" data-go="log">Start my food log &rarr;</button></div>
+  </div>
+
+  <details style="--c:var(--orange)"><summary>See a worked example</summary><div class="in" id="example"></div></details>
+  <details style="--c:var(--purple)"><summary>Younger athletes and supplements</summary><div class="in"><p><b>About 12 and under:</b> skip the calculator. Eat regular meals of whole foods with a protein on every plate, and ask your doctor if you have questions. You do not need supplements to hit these numbers. If your family is considering a protein powder, talk with a doctor or registered dietitian first.</p></div></details>
+</section>
+
+<section class="view" id="v-log">
+  <div class="daybar">
+    <div class="daynav">
+      <button class="btn ghost" id="d-prev" aria-label="Previous day">&larr;</button>
+      <div class="cur" id="d-cur">Day 1</div>
+      <button class="btn ghost" id="d-next" aria-label="Next day">&rarr;</button>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Pick a day"></div>
+  </div>
+  <div id="daybody"></div>
+</section>
+
+<section class="view" id="v-guide">
+  <h2 class="sec">The guide</h2>
+  <p class="sub">Tips, food lists and ideas for Travis swim and water polo athletes.</p>
+
+  <details open id="safe" class="safe" style="--c:var(--green)"><summary>Keep your data safe</summary><div class="in">
+    <p>Your calculator answers and food log are saved <b>inside this phone&rsquo;s web browser</b>. There is no login and nothing is sent anywhere, so <b>you</b> are the one who keeps it safe. Follow these steps and you will not lose a thing.</p>
+    <h4>1. Add it to your Home Screen (do this first)</h4>
+    <div class="ph ios"><b class="t">iPhone &middot; Safari</b><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with the up arrow).</li><li>Tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li></ol></div>
+    <div class="ph ios"><b class="t">iPhone &middot; Google Chrome</b><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>Share</b> button at the top (the up arrow).</li><li>Tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li></ol></div>
+    <div class="ph and"><b class="t">Android</b><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>&#8942;</b> menu (three dots, top right).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Add</b> or <b>Install</b>.</li></ol></div>
+    <p><b>iPhone warning:</b> Safari (and Chrome on iPhone) may erase the saved data of websites you have not opened in about 7 days, unless the site is added to your Home Screen. Add it to your Home Screen and use it daily.</p>
+    <h4>2. Always open it the same way</h4>
+    <ul><li>Use the <b>same phone</b> and the <b>same browser or Home Screen icon</b> every time. Each browser keeps its own separate copy, and on iPhone the Home Screen icon keeps a separate copy from Safari.</li>
+    <li>Best plan: add the icon <b>before</b> you start typing, then always open it from the icon. Already typed in Safari? Save a backup first (step 4), then open the icon and restore it.</li></ul>
+    <h4>3. Never do these</h4>
+    <ul><li>Do <b>not</b> use private or incognito tabs. Everything is erased when the tab closes.</li>
+    <li>Do <b>not</b> clear your browser history, cookies or website data.</li></ul>
+    <h4>4. Save a backup every week</h4>
+    <ul><li>Go to <b>Summary</b> and tap <b>Save backup file</b>. Do this once a week, and <b>always before you switch phones</b> or browsers.</li>
+    <li>On the new phone or browser, open the tracker, go to <b>Summary</b> and tap <b>Restore from backup</b>.</li>
+    <li>Keep the backup file somewhere safe, like Files, Google Drive, or emailed to a parent.</li></ul>
+    <button class="btn ghost full" id="show-welcome">Show the welcome card again</button>
+  </div></details>
+
+  <details style="--c:var(--purple)"><summary>How to use the food log</summary><div class="in">
+    <p>Write it down, add it up, and learn what works for you. Log Day 1 to Day 31: one full month, one day at a time.</p>
+    <ul>
+      <li>Set your name and your four daily targets (calories, protein, carbs, fat) in the calculator before you eat, so you are not guessing later. They show at the top of every log day.</li>
+      <li><b>Weigh yourself once a day, first thing in the morning:</b> after the bathroom, before you eat or drink, on the same scale, in similar clothes. Enter it in Morning weight. The boxes next to it show your change from yesterday and since you started, with a plus or minus. Weight naturally bounces a pound or two from day to day, so watch the trend over a week, not one day.</li>
+      <li>Jot down foods at the meal, not at midnight. A few words are enough: &ldquo;2 eggs, 1 toast, banana, milk.&rdquo;</li>
+      <li>Use the whole-foods list to estimate protein and carb grams, and the package label for fat grams. Enter grams only: the calories fill in for you (4 per gram of protein and carbs, 9 per gram of fat). Round to the nearest 5 if that is easier. Close is useful; perfect is not the goal.</li>
+      <li>Add up each column at the end of the day and compare it to your target (the totals do this for you). Note your water and your sleep.</li>
+      <li>Look for patterns at the end of the week. Are breakfasts short on protein? Are practice snacks missing on pool days? Are you hitting your calories? Fix one thing the next week.</li>
+      <li>Recalculate every 4 to 6 weeks, or when your weight, age or training changes.</li>
+      <li>Parents can help younger athletes write and add. The athlete still owns the page.</li>
+    </ul></div></details>
+
+  <details style="--c:var(--orange)"><summary>Big calorie target? Here is how to reach it</summary><div class="in"><ul>
+    <li>Eat five or six times a day: three meals plus snacks before and after practice, and an evening snack if you are still hungry.</li>
+    <li>Add a second carb to the plate (rice, potatoes, pasta, bread, fruit) and drink milk with meals.</li>
+    <li>Add fat calories from real food: peanut butter, nuts, avocado, olive oil, eggs and cheese.</li>
+    <li>Keep protein in every meal and snack.</li>
+    <li>Eating when you are not hungry is hard. Liquid calories like milk and smoothies make it easier.</li></ul></div></details>
+
+  <details style="--c:var(--green)"><summary>2. Whole-foods list, with grams</summary><div class="in" id="foods"></div></details>
+  <details style="--c:var(--orange)"><summary>3. Easy breakfasts</summary><div class="in" id="bfasts"></div></details>
+  <details style="--c:var(--purple)"><summary>4. School lunches you can pack</summary><div class="in" id="lunches"></div></details>
+
+  <details style="--c:var(--green)"><summary>5. Snacks and hydration</summary><div class="in">
+    <p>Fuel the hour before practice, and refuel after. Water goes with both. Eat on every training day, whether it is a pool day or a dryland day, and on rest days too. If practice starts right after school and lunch was hours ago, the pre-practice snack matters more.</p>
+    <p><b style="color:#B96A00">BEFORE PRACTICE</b><br>About 30&ndash;90 minutes before. Keep it familiar and easy on the stomach: mostly carbs, a little protein, not a huge new meal.</p>
+    <ul><li>A banana or an apple</li><li>Toast or a few whole-grain crackers</li><li>A small yogurt</li><li>A handful of pretzels or dry cereal</li><li>A granola bar with a short ingredient list</li><li>String cheese plus a piece of fruit</li></ul>
+    <p>About 5&ndash;15 g protein and 20&ndash;30 g carbs is plenty for a snack. Sip water with it.</p>
+    <p><b style="color:var(--purple)">AFTER PRACTICE</b><br>Within about an hour. Pair protein and carbs so you recover and stay ready for the next session.</p>
+    <ul><li>A cup of chocolate milk (about 8 g protein, 26 g carbs)</li><li>Yogurt and fruit</li><li>A turkey sandwich or leftovers</li><li>The kitchen-sink smoothie from the breakfast list</li><li>Dinner, if it is coming soon. Do not delay a real meal.</li></ul>
+    <p>Evening practice: still eat dinner after, even if it is later than usual. A smaller evening snack can follow.</p>
+    <p><b style="color:#2C7A24">HYDRATION</b></p>
+    <ul>
+      <li>Water is the everyday drink. Carry a bottle. Drink with every meal, sip during practice, and drink again after.</li>
+      <li>A simple check: urine should be pale yellow. Dark yellow usually means you need more water.</li>
+      <li>Before practice: a glass of water in the hour leading up. During: sip between sets. After: drink again. Chocolate milk covers fluid plus a snack.</li>
+      <li>How much? A starting point many families use is about 8 cups (64 oz) a day, plus more on practice days and in the heat. Thirst, urine color and how you feel in the water are better guides than a rigid number.</li>
+      <li>Sports drinks are optional for a very long or very hot session. You do not need one for a typical hour of practice if you have water and a snack.</li>
+      <li>Go easy on soda and energy drinks. They are not training fuel.</li></ul>
+    <p><b style="color:var(--purple)">SLEEP IS PART OF GETTING FAST</b><br>Most teens need 8&ndash;10 hours of sleep. The food log has a spot for hours slept and how you felt at practice, because tired athletes struggle to eat well and to get fast. Protect a regular bedtime on school nights, especially before pool practices and meets.</p>
+  </div></details>
+
+  <details style="--c:var(--navy)"><summary>Younger athletes, allergies and health</summary><div class="in">
+    <p><b>About 12 and under:</b> serve the same whole foods in smaller portions, put protein on every plate, and keep the log light and encouraging. Do not turn meals into arithmetic. Hungry kids should eat.</p>
+    <p>Swap freely for allergies and family eating patterns: sunflower butter for peanut butter, a dairy-free yogurt, gluten-free bread, or more beans and tofu in place of meat. The target is still to eat protein and carbs from real food.</p></div></details>
+
+  <div class="card" id="disclaimer"><b style="letter-spacing:.8px;font-size:13px;text-transform:uppercase;color:var(--purple)">Important</b>
+    <p class="small" style="margin:6px 0 0;color:var(--ink)">This guide is general nutrition information for healthy athletes. It is not medical advice and it is not a personal meal plan. The calorie steps give an estimate only. Talk with your doctor or a registered dietitian before starting a new eating plan, and whenever there is an allergy, a medical condition, a question about weight, or a history of disordered eating. Any goal to lose weight should be set with a parent and a doctor or dietitian, and nobody should eat below their BMR. Whole foods come first. Train with appropriate supervision and use your own judgment.</p></div>
+</section>
+
+<section class="view" id="v-sum">
+  <h2 class="sec">My summary</h2>
+  <p class="sub">Your weight trend and daily calories across the days you have logged.</p>
+  <div class="stat" id="stats"></div>
+  <div class="card"><b style="font-size:13px;letter-spacing:.8px;text-transform:uppercase">Morning weight (lb)</b><div id="chart-w"></div></div>
+  <div class="card"><b style="font-size:13px;letter-spacing:.8px;text-transform:uppercase">Calories per day vs target</b><div id="chart-c"></div></div>
+  <div class="card safe">
+    <b style="font-size:13px;letter-spacing:.8px;text-transform:uppercase">Backup &amp; restore</b>
+    <p class="small" style="margin:6px 0 10px">Everything you type is saved only in this browser on this phone. Save a backup file <b>once a week</b> and before you switch phones. Last backup: <b id="bk-last">never</b>.</p>
+    <button class="btn orange full" id="b-json">Save backup file</button>
+    <div id="bk-ok" class="okmsg hide"></div>
+    <p class="small" style="margin:12px 0 8px">New phone, new browser, or opened from the Home Screen icon for the first time? Pick your backup file to bring your log back.</p>
+    <button class="btn ghost full" id="b-restore">Restore from backup</button>
+    <input type="file" id="f-restore" accept=".json,application/json,text/plain" class="hide">
+    <div id="rs-msg" class="hide"></div>
+    <hr style="border:0;border-top:1px solid var(--rule);margin:14px 0">
+    <div class="grid2"><button class="btn ghost" id="b-csv">Download spreadsheet (CSV)</button><button class="btn danger" id="b-reset">Reset my data</button></div>
+    <p class="small" style="margin:8px 0 0">The spreadsheet (CSV) is for reading in Excel or Sheets. To restore, use the backup file.</p>
+  </div>
+</section>
+</main>
+
+<footer class="fine">
+  <p><a href="#" id="f-safe">Keep your data safe</a></p>
+  <p>This is general nutrition information for healthy athletes, not medical advice. Talk with your doctor or a registered dietitian before starting a new eating plan.</p>
+  <p>Travis High School Tigers Swim &amp; Water Polo &middot; Fort Bend ISD</p>
+</footer>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-go="calc" class="on"><span class="ic">&#128290;</span>Calculator</button>
+  <button data-go="log"><span class="ic">&#128221;</span>Food log</button>
+  <button data-go="guide"><span class="ic">&#129367;</span>Guide</button>
+  <button data-go="sum"><span class="ic">&#128200;</span>Summary</button>
+</nav>
+
+<div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="w-t"><div class="box tall welcome">
+  <h3 id="w-t">Welcome, Croc!</h3>
+  <p class="small" style="margin:0 0 8px">Your calculator and food log are saved <b>on this phone only</b>. No login, nothing sent anywhere. Do these 4 things so you never lose your log:</p>
+  <ol>
+    <li><b>Add it to your Home Screen.</b><br><span class="k">iPhone Safari</span> Share (up arrow) &rarr; Add to Home Screen<br><span class="k">iPhone Chrome</span> Share (up arrow, at the top) &rarr; Add to Home Screen<br><span class="k">Android</span> Chrome &rarr; &#8942; &rarr; Add to Home screen / Install app</li>
+    <li><b>Always open it from that icon</b> on the same phone.</li>
+    <li><b>No private or incognito tabs.</b> Do not clear history or website data.</li>
+    <li><b>Save a backup every week:</b> Summary &rarr; Save backup file.</li>
+  </ol>
+  <p class="small" style="margin:0 0 4px">iPhone: Safari can erase saved data if you do not open the site for about 7 days, unless it is on your Home Screen.</p>
+  <div class="btns"><button class="btn ghost" id="w-steps">Show me how</button><button class="btn orange" id="w-ok">Got it</button></div>
+</div></div>
+
+<div class="modal" id="modal2" role="dialog" aria-modal="true" aria-labelledby="m2-t"><div class="box">
+  <h3 id="m2-t">Restore this backup?</h3>
+  <p class="small" id="m2-p" style="margin:0"></p>
+  <div class="btns"><button class="btn ghost" id="m2-no">Cancel</button><button class="btn" id="m2-yes">Yes, restore</button></div>
+</div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="box">
+  <h3 id="m-t">Reset all my data?</h3>
+  <p class="small" style="margin:0">This erases your calculator answers and all 31 days of your food log from this browser. It cannot be undone.</p>
+  <div class="btns"><button class="btn ghost" id="m-no">Keep my data</button><button class="btn danger" id="m-yes">Yes, erase it</button></div>
+</div></div>
+
+<script>
+/*CORE-START*/
+var Core=(function(){
+  var MEALS=['bfast','lunch','snack1','dinner','snack2'];
+  var MEAL_NAMES={bfast:'Breakfast',lunch:'Lunch',snack1:'Snack 1',dinner:'Dinner',snack2:'Snack 2'};
+  var COLS=['cal','pro','carb','fat'];
+  var DAYS=31, WATER=10;
+  // Mirrors the original calculator n(): blank or non-numeric -> NaN
+  function n(v){
+    if(v===''||v==null||v===undefined)return NaN;
+    if(typeof v==='number')return v;
+    v=parseFloat(String(v).replace(/,/g,''));
+    return isFinite(v)?v:NaN;
+  }
+  function r1(x){return Math.round(x*10)/10;}
+  // i: {wt, gw, hin (total inches), age, sex:'boy'|'girl'|'', act:'1.725', goal:'+500'|'0'|'-500'|''}
+  function calc(i){
+    var o={}, wt=n(i.wt), gw=n(i.gw), hin=n(i.hin), age=n(i.age), act=n(i.act), adj=n(i.goal);
+    var boy=i.sex==='boy', girl=i.sex==='girl';
+    o.kg=isNaN(wt)?NaN:r1(wt/2.2);
+    o.cm=isNaN(hin)?NaN:r1(hin*2.54);
+    o.bmrBase=(isNaN(o.kg)||isNaN(o.cm)||isNaN(age))?NaN:Math.round(10*o.kg+6.25*o.cm-5*age);
+    o.bmr=(isNaN(o.bmrBase)||boy===girl)?NaN:Math.round(o.bmrBase+(boy?5:-161));
+    o.maint=(isNaN(o.bmr)||isNaN(act))?NaN:Math.round(o.bmr*act);
+    o.daily=(isNaN(o.maint)||isNaN(adj))?NaN:Math.round(o.maint+adj);
+    o.fatCal=isNaN(o.daily)?NaN:Math.round(o.daily*0.30);
+    o.fatG=isNaN(o.fatCal)?NaN:Math.round(o.fatCal/9);
+    o.proG=isNaN(gw)?NaN:Math.round(gw);
+    o.proCal=isNaN(o.proG)?NaN:Math.round(o.proG*4);
+    o.carbCal=(isNaN(o.daily)||isNaN(o.fatCal)||isNaN(o.proCal))?NaN:Math.round(o.daily-o.fatCal-o.proCal);
+    o.carbG=(isNaN(o.carbCal)||isNaN(gw))?NaN:Math.round(Math.max(o.carbCal/4,gw));
+    o.floored=!isNaN(o.carbCal)&&!isNaN(gw)&&(o.carbCal/4<gw);
+    return o;
+  }
+  // meal row calories = 4P + 4C + 9F (blank if all three blank)
+  function rowCal(m){
+    var P=n(m&&m.pro),C=n(m&&m.carb),F=n(m&&m.fat);
+    if(isNaN(P)&&isNaN(C)&&isNaN(F))return NaN;
+    return Math.round((isNaN(P)?0:P)*4+(isNaN(C)?0:C)*4+(isNaN(F)?0:F)*9);
+  }
+  // day totals: sum of non-blank row values, 1 decimal (blank if none)
+  function dayTotals(day){
+    var t={cal:NaN,pro:NaN,carb:NaN,fat:NaN}, s={cal:0,pro:0,carb:0,fat:0}, k={cal:0,pro:0,carb:0,fat:0};
+    MEALS.forEach(function(mk){
+      var m=(day&&day.m&&day.m[mk])||{};
+      var vals={cal:rowCal(m),pro:n(m.pro),carb:n(m.carb),fat:n(m.fat)};
+      COLS.forEach(function(c){ if(isFinite(vals[c])){s[c]+=vals[c];k[c]++;} });
+    });
+    COLS.forEach(function(c){ t[c]=k[c]?r1(s[c]):NaN; });
+    return t;
+  }
+  function overUnder(tot,tgt){ if(!isFinite(tot)||!isFinite(tgt))return ''; var d=r1(tot-tgt); return (d>0?'+':'')+d; }
+  function fmtSigned(x){ var r=r1(x); return (r>0?'+':'')+r.toFixed(1); }
+  // days: {dayNumber: dayObj}; startWeight = calculator "weight now"
+  function weightChange(days,d,startWeight){
+    var a=n(days[d]&&days[d].weight), b=(d===1)?n(startWeight):n(days[d-1]&&days[d-1].weight);
+    return(isNaN(a)||isNaN(b))?'':fmtSigned(a-b);
+  }
+  function weightTotal(days,d,startWeight){
+    var a=n(days[d]&&days[d].weight), b=n(startWeight);
+    if(isNaN(b))b=n(days[1]&&days[1].weight);
+    return(isNaN(a)||isNaN(b))?'':fmtSigned(a-b);
+  }
+  // ---- backup helpers: whitelist + clamp everything that comes from a restore file
+  var CALC_KEYS=['name','age','sex','wt','gw','ft','inch','act','goal'];
+  var DAY_KEYS=['date','weight','sleep','felt','notes'];
+  var MEAL_KEYS=['food','pro','carb','fat'];
+  function str(v){ return (typeof v==='string'||typeof v==='number')?String(v).slice(0,2000):''; }
+  function sanitizeData(d){
+    if(!d||typeof d!=='object')return null;
+    var out={calc:{},days:{},cur:1}, c=d.calc&&typeof d.calc==='object'?d.calc:{};
+    CALC_KEYS.forEach(function(k){ if(c[k]!=null&&typeof c[k]!=='object')out.calc[k]=str(c[k]); });
+    if(out.calc.sex&&out.calc.sex!=='boy'&&out.calc.sex!=='girl')delete out.calc.sex;
+    if(['1.375','1.55','1.725','1.9'].indexOf(out.calc.act)<0)out.calc.act='1.725';
+    if(['','+500','0','-500'].indexOf(out.calc.goal)<0)out.calc.goal='';
+    var days=d.days&&typeof d.days==='object'?d.days:{};
+    for(var i=1;i<=DAYS;i++){
+      var s=days[i]; if(!s||typeof s!=='object')continue;
+      var o={m:{},w:[]};
+      DAY_KEYS.forEach(function(k){ if(s[k]!=null&&typeof s[k]!=='object')o[k]=str(s[k]); });
+      if(o.felt&&!/^(10|[1-9])$/.test(o.felt))delete o.felt;
+      MEALS.forEach(function(mk){ var m=s.m&&s.m[mk]; if(!m||typeof m!=='object')return; var r={}; MEAL_KEYS.forEach(function(k){ if(m[k]!=null&&typeof m[k]!=='object')r[k]=str(m[k]); }); o.m[mk]=r; });
+      for(var w=0;w<WATER;w++)o.w.push(!!(s.w&&s.w[w]));
+      out.days[i]=o;
+    }
+    var cur=parseInt(d.cur,10); out.cur=(cur>=1&&cur<=DAYS)?cur:1;
+    return out;
+  }
+  function buildBackup(state,now){
+    return {app:'travis-tigers-food-tracker',version:1,exportedAt:new Date(now||Date.now()).toISOString(),
+      data:{calc:state.calc,days:state.days,cur:state.cur}};
+  }
+  // returns {ok:true,data,exportedAt,dayCount} or {ok:false,reason}
+  function parseBackup(text){
+    var o; try{ o=JSON.parse(text); }catch(e){ return {ok:false,reason:/^\s*Day\s*,/i.test(String(text))?'csv':'bad'}; }
+    if(!o||o.app!=='travis-tigers-food-tracker'||!o.data)return {ok:false,reason:'bad'};
+    var d=sanitizeData(o.data); if(!d)return {ok:false,reason:'bad'};
+    var cnt=0; Object.keys(d.days).forEach(function(k){ var x=d.days[k], any=!!(x.date||x.weight||x.sleep||x.felt||x.notes)||x.w.some(Boolean);
+      MEALS.forEach(function(mk){ var m=x.m[mk]; if(m&&(m.food||m.pro||m.carb||m.fat))any=true; }); if(any)cnt++; });
+    return {ok:true,data:d,exportedAt:o.exportedAt||'',dayCount:cnt};
+  }
+  return {sanitizeData:sanitizeData,buildBackup:buildBackup,parseBackup:parseBackup,MEALS:MEALS,MEAL_NAMES:MEAL_NAMES,COLS:COLS,DAYS:DAYS,WATER:WATER,n:n,calc:calc,rowCal:rowCal,dayTotals:dayTotals,overUnder:overUnder,fmtSigned:fmtSigned,weightChange:weightChange,weightTotal:weightTotal,r1:r1};
+})();
+/*CORE-END*/
+
+(function(){
+'use strict';
+var $=function(s,el){return (el||document).querySelector(s);};
+var $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+var KEY='travis_tigers_food_tracker_v1';
+var C=Core;
+
+/* ---------- storage (localStorage, with in-memory fallback) ---------- */
+var memOnly=false;
+function load(){
+  try{ var raw=window.localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object')return o; } }
+  catch(e){ memOnly=true; }
+  return null;
+}
+var state=load()||{};
+state.calc=state.calc||{};
+if(state.calc.act==null||state.calc.act==='')state.calc.act='1.725';
+if(state.calc.goal==null)state.calc.goal='';
+state.days=state.days||{};
+if(!state.firstUse)state.firstUse=Date.now();
+state.cur=(state.cur>=1&&state.cur<=C.DAYS)?state.cur:1;
+var saveT=null, flashT=null;
+function flash(msg){ var el=$('#saved'); if(!el)return; el.textContent=msg; clearTimeout(flashT); flashT=setTimeout(function(){el.textContent='';},1500); }
+function saveNow(){
+  try{ window.localStorage.setItem(KEY,JSON.stringify(state)); flash('Saved on this device'); }
+  catch(e){ memOnly=true; $('#nostore').classList.remove('hide'); }
+}
+function save(){ clearTimeout(saveT); saveT=setTimeout(saveNow,250); }
+window.addEventListener('pagehide',function(){ clearTimeout(saveT); saveNow(); });
+document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearTimeout(saveT); saveNow(); } });
+function dayObj(d){ if(!state.days[d])state.days[d]={}; var o=state.days[d]; o.m=o.m||{}; o.w=o.w||[]; return o; }
+
+/* ---------- helpers ---------- */
+function loc(x){ return Math.round(x).toLocaleString('en-US'); }
+function show(x){ return isFinite(x)?loc(x):'\u2014'; }
+function fmt1(x){ return isFinite(x)?String(Math.round(x*10)/10):'\u2014'; }
+function setRes(id,val,text){ var el=$('#'+id); el.textContent=text!==undefined?text:fmt1(val); el.classList.toggle('empty',!isFinite(val)); }
+function heightIn(){
+  var ft=C.n(state.calc.ft), inch=C.n(state.calc.inch);
+  if(isNaN(ft)&&isNaN(inch))return NaN;
+  return (isNaN(ft)?0:ft)*12+(isNaN(inch)?0:inch);
+}
+function current(){
+  var c=state.calc;
+  return C.calc({wt:c.wt,gw:c.gw,hin:heightIn(),age:c.age,sex:c.sex||'',act:c.act,goal:c.goal});
+}
+
+/* ---------- navigation ---------- */
+function go(tab){
+  $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+tab);});
+  $$('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go===tab);});
+  window.scrollTo(0,0);
+  if(tab==='log'){ renderDay(state.cur); }
+  if(tab==='sum'){ renderSummary(); }
+  state.tab=tab; save(); updateBanner();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-go]'); if(b){ e.preventDefault(); go(b.dataset.go); }
+});
+
+/* ---------- calculator ---------- */
+function loadCalcInputs(){
+  $$('[data-c]').forEach(function(el){
+    var v=state.calc[el.dataset.c];
+    if(el.type==='radio'){ el.checked=(v===el.value); }
+    else if(v!=null){ el.value=v; }
+  });
+}
+$$('[data-c]').forEach(function(el){
+  var h=function(){
+    if(el.type==='radio'&&!el.checked)return;
+    state.calc[el.dataset.c]=el.value;
+    updateCalc(); save();
+  };
+  el.addEventListener('input',h); el.addEventListener('change',h);
+});
+function updateCalc(){
+  var o=current(), c=state.calc, hin=heightIn();
+  $('#r-hin').textContent=fmt1(hin);
+  setRes('r-kg',o.kg); setRes('r-cm',o.cm); setRes('r-bb',o.bmrBase,show(o.bmrBase));
+  setRes('r-bmr',o.bmr,show(o.bmr)); setRes('r-maint',o.maint,show(o.maint)); setRes('r-daily',o.daily,show(o.daily));
+  setRes('r-fc',o.fatCal,show(o.fatCal)); setRes('r-fg',o.fatG,show(o.fatG));
+  setRes('r-pg',o.proG,show(o.proG)); setRes('r-pc',o.proCal,show(o.proCal));
+  setRes('r-cc',o.carbCal,show(o.carbCal)); setRes('r-cg',o.carbG,show(o.carbG));
+  var ok=$('#r-ok');
+  if(isFinite(o.carbG)){ ok.textContent=o.floored?'Raised to min':'Yes'; ok.classList.remove('empty'); } else { ok.textContent='\u2014'; ok.classList.add('empty'); }
+  $('#floormsg').classList.toggle('hide',!o.floored);
+  $('#sexmsg').classList.toggle('hide',!(isFinite(o.bmrBase)&&!c.sex));
+  $('#losemsg').classList.toggle('hide',c.goal!=='-500');
+  var a=C.n(c.age); $('#young').classList.toggle('hide',!(isFinite(a)&&a<=12));
+  $('#t-cal').textContent=show(o.daily);
+  $('#t-pro').innerHTML=isFinite(o.proG)?show(o.proG)+'<small>g</small>':'\u2014';
+  $('#t-carb').innerHTML=isFinite(o.carbG)?show(o.carbG)+'<small>g</small>':'\u2014';
+  $('#t-fat').innerHTML=isFinite(o.fatG)?show(o.fatG)+'<small>g</small>':'\u2014';
+  if($('#v-log').classList.contains('on'))updateDay();
+}
+/* worked example, computed with the same code as the calculator */
+function renderExample(){
+  var o=C.calc({wt:160,gw:170,hin:70,age:16,sex:'boy',act:'1.725',goal:'+500'});
+  $('#example').innerHTML='<p><b>16-year-old boy, 160 lb, 5\u201910\u201d tall (70 inches), goal weight 170 lb</b></p><ul>'+
+   '<li>160 lb \u00f7 2.2 = '+o.kg+' kg; 70 in \u00d7 2.54 = '+o.cm+' cm</li>'+
+   '<li>(10 \u00d7 '+o.kg+') + (6.25 \u00d7 '+o.cm+') \u2212 (5 \u00d7 16) = '+loc(o.bmrBase)+', then boys add 5 = <b>'+loc(o.bmr)+'</b> BMR</li>'+
+   '<li>'+loc(o.bmr)+' \u00d7 1.725 = '+loc(o.maint)+' calories to stay the same weight</li>'+
+   '<li>Goal 170 lb, so grow: '+loc(o.maint)+' + 500 = <b>'+loc(o.daily)+'</b> calories a day</li>'+
+   '<li>Fat: '+loc(o.daily)+' \u00d7 0.30 = '+loc(o.fatCal)+' \u00f7 9 = <b>'+loc(o.fatG)+' g</b></li>'+
+   '<li>Protein: 170 g ('+loc(o.proCal)+' cal). Carbs: '+loc(o.daily)+' \u2212 '+loc(o.fatCal)+' \u2212 '+loc(o.proCal)+' = '+loc(o.carbCal)+' \u00f7 4 = <b>'+loc(o.carbG)+' g</b></li></ul>'+
+   '<p><b>Example targets: about '+loc(o.daily)+' calories \u00b7 '+loc(o.proG)+' g protein \u00b7 '+loc(o.carbG)+' g carbs \u00b7 '+loc(o.fatG)+' g fat.</b> Your own numbers will be different. That is fine. A bigger, more active athlete will need more food, a smaller one less.</p>';
+}
+
+/* ---------- food log ---------- */
+var COLORS=['m0','m1','m2','m3','m4'];
+function buildChips(){
+  var h=''; for(var d=1;d<=C.DAYS;d++){ h+='<button class="chip" role="tab" data-day="'+d+'" aria-label="Day '+d+'">'+d+'</button>'; }
+  $('#chips').innerHTML=h;
+}
+function hasData(d){
+  var o=state.days[d]; if(!o)return false;
+  if(o.weight||o.date||o.sleep||o.felt||o.notes)return true;
+  for(var i=0;i<C.MEALS.length;i++){ var m=o.m&&o.m[C.MEALS[i]]; if(m&&(m.food||m.pro||m.carb||m.fat))return true; }
+  return (o.w||[]).some(Boolean);
+}
+function refreshChips(){
+  $$('.chip').forEach(function(ch){
+    var d=+ch.dataset.day; ch.classList.toggle('on',d===state.cur); ch.classList.toggle('has',hasData(d));
+    ch.setAttribute('aria-selected',d===state.cur?'true':'false');
+  });
+  $('#d-cur').textContent='Day '+state.cur;
+  var on=$('.chip.on'), s=$('#chips'); if(on)s.scrollLeft=on.offsetLeft-(s.clientWidth/2)+(on.clientWidth/2);
+}
+function gotoDay(d){ if(d<1||d>C.DAYS)return; state.cur=d; save(); renderDay(d); window.scrollTo(0,0); }
+$('#chips').addEventListener('click',function(e){ var b=e.target.closest('.chip'); if(b)gotoDay(+b.dataset.day); });
+$('#d-prev').addEventListener('click',function(){ gotoDay(state.cur-1); });
+$('#d-next').addEventListener('click',function(){ gotoDay(state.cur+1); });
+
+function renderDay(d){
+  state.cur=d; var o=dayObj(d), h='';
+  h+='<div class="saved" id="saved"></div>';
+  h+='<div class="card"><div class="grid2"><div><label class="f">Name</label><div style="font-weight:800;font-size:18px;min-height:30px;word-break:break-word" id="dn"></div></div>'+
+     '<div><label class="f" for="f-date">Date</label><input id="f-date" type="date" data-f="date"></div></div></div>';
+  h+='<div class="targets" style="margin-bottom:10px"><h3>My daily targets</h3><p class="hint" id="tnote"></p><div class="grid4">'+
+     '<div class="tile c1"><div class="k">Calories</div><div class="v" id="g-cal"></div></div>'+
+     '<div class="tile c2"><div class="k">Protein g</div><div class="v" id="g-pro"></div></div>'+
+     '<div class="tile c3"><div class="k">Carbs g</div><div class="v" id="g-carb"></div></div>'+
+     '<div class="tile c4"><div class="k">Fat g</div><div class="v" id="g-fat"></div></div></div></div>';
+  h+='<div class="wt"><div class="hd">Weigh in once each morning</div>'+
+     '<div class="how">After the bathroom, before eating or drinking, same scale, similar clothes.</div>'+
+     '<div class="unit row"><label class="f" for="f-weight">Morning weight</label><input id="f-weight" type="number" inputmode="decimal" step="any" min="0" data-f="weight"><span class="u">lb</span></div>'+
+     '<div class="grid2"><div class="kv"><div class="k">Change vs yesterday</div><div class="v" id="wch">\u2014</div></div>'+
+     '<div class="kv"><div class="k">Total since start</div><div class="v" id="wtot">\u2014</div></div></div></div>';
+  h+='<p class="small" style="margin:4px 2px 8px">Enter grams. Calories calculate (4 / 4 / 9 per gram).</p>';
+  C.MEALS.forEach(function(mk,i){
+    h+='<div class="meal '+COLORS[i]+'"><div class="mh"><span>'+C.MEAL_NAMES[mk]+'</span><span class="cal" id="rc-'+mk+'">\u2014</span></div><div class="mb">'+
+       '<label class="f" for="f-'+mk+'-food">What I ate</label><input id="f-'+mk+'-food" type="text" data-f="m.'+mk+'.food" autocomplete="off" style="margin-bottom:8px">'+
+       '<div class="grid3"><div><label class="f" for="f-'+mk+'-pro">Protein g</label><input id="f-'+mk+'-pro" type="number" inputmode="decimal" min="0" step="any" data-f="m.'+mk+'.pro"></div>'+
+       '<div><label class="f" for="f-'+mk+'-carb">Carbs g</label><input id="f-'+mk+'-carb" type="number" inputmode="decimal" min="0" step="any" data-f="m.'+mk+'.carb"></div>'+
+       '<div><label class="f" for="f-'+mk+'-fat">Fat g</label><input id="f-'+mk+'-fat" type="number" inputmode="decimal" min="0" step="any" data-f="m.'+mk+'.fat"></div></div></div></div>';
+  });
+  h+='<div class="card" style="padding:0;overflow:hidden"><table class="tot"><thead><tr><th></th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr></thead><tbody>'+
+     '<tr class="tt"><td>Daily total</td><td id="tt-cal"></td><td id="tt-pro"></td><td id="tt-carb"></td><td id="tt-fat"></td></tr>'+
+     '<tr><td>My target</td><td id="tg-cal"></td><td id="tg-pro"></td><td id="tg-carb"></td><td id="tg-fat"></td></tr>'+
+     '<tr class="ou"><td>Over / under</td><td id="ou-cal"></td><td id="ou-pro"></td><td id="ou-carb"></td><td id="ou-fat"></td></tr></tbody></table></div>';
+  h+='<div class="card"><label class="f">Water</label><div class="small" style="margin:-2px 0 8px">One box = 1 cup (8 oz). Eight is a start; add more on practice days.</div><div class="water">';
+  for(var w=0;w<C.WATER;w++){ h+='<label><input type="checkbox" data-w="'+w+'" aria-label="Cup '+(w+1)+'"><span>'+(w+1)+'</span></label>'; }
+  h+='</div></div>';
+  h+='<div class="card"><div class="grid2"><div><label class="f" for="f-sleep">Sleep (hours)</label><input id="f-sleep" type="number" inputmode="decimal" min="0" max="24" step="any" data-f="sleep"><div class="small" style="margin-top:4px">Most teens need 8&ndash;10 hours.</div></div>'+
+     '<div><label class="f" for="f-felt">How I felt</label><select id="f-felt" data-f="felt"><option value="">1-10</option><option value="1">1 - Horrible</option>';
+  for(var k=2;k<=9;k++)h+='<option value="'+k+'">'+k+'</option>';
+  h+='<option value="10">10 - Great</option></select><div class="small" style="margin-top:4px">1 = Horrible &hellip; 10 = Great</div></div></div></div>';
+  h+='<div class="card"><label class="f" for="f-notes">Notes</label><div class="small" style="margin:-2px 0 6px">How did practice feel? What worked today?</div><textarea id="f-notes" data-f="notes"></textarea></div>';
+  h+='<div class="grid2" style="margin-bottom:10px"><button class="btn ghost" id="x-prev"'+(d<=1?' disabled style="opacity:.4"':'')+'>&larr; Day '+(d-1)+'</button><button class="btn" id="x-next"'+(d>=C.DAYS?' disabled style="opacity:.4"':'')+'>Day '+(d+1)+' &rarr;</button></div>';
+  $('#daybody').innerHTML=h;
+  $$('[data-f]',$('#daybody')).forEach(function(el){
+    var p=el.dataset.f.split('.'), v;
+    if(p[0]==='m'){ v=(o.m[p[1]]||{})[p[2]]; } else { v=o[p[0]]; }
+    if(v!=null)el.value=v;
+  });
+  $$('[data-w]',$('#daybody')).forEach(function(el){ el.checked=!!o.w[+el.dataset.w]; });
+  $('#x-prev').onclick=function(){ gotoDay(state.cur-1); };
+  $('#x-next').onclick=function(){ gotoDay(state.cur+1); };
+  updateDay(); refreshChips();
+}
+$('#daybody').addEventListener('input',onDayInput);
+$('#daybody').addEventListener('change',onDayInput);
+function onDayInput(e){
+  var el=e.target, o=dayObj(state.cur);
+  if(el.dataset.w!=null){ o.w[+el.dataset.w]=el.checked; }
+  else if(el.dataset.f){
+    var p=el.dataset.f.split('.');
+    if(p[0]==='m'){ o.m[p[1]]=o.m[p[1]]||{}; o.m[p[1]][p[2]]=el.value; } else { o[p[0]]=el.value; }
+  } else return;
+  updateDay(); save();
+}
+function updateDay(){
+  if(!$('#dn'))return;
+  var d=state.cur, o=dayObj(d), t=current(), c=state.calc;
+  $('#dn').textContent=c.name||'\u2014';
+  var tg={cal:t.daily,pro:t.proG,carb:t.carbG,fat:t.fatG};
+  C.COLS.forEach(function(k){ $('#g-'+k).textContent=show(tg[k]); });
+  $('#tnote').innerHTML=isFinite(t.daily)?'Filled in from your calculator.':'Finish the <a href="#" style="color:#FFC266" data-go="calc">calculator</a> to fill these in.';
+  C.MEALS.forEach(function(mk){ var rc=C.rowCal(o.m[mk]); $('#rc-'+mk).textContent=isFinite(rc)?loc(rc)+' cal':'\u2014'; });
+  var tot=C.dayTotals(o);
+  C.COLS.forEach(function(k){
+    $('#tt-'+k).textContent=isFinite(tot[k])?tot[k].toLocaleString('en-US'):'';
+    $('#tg-'+k).textContent=isFinite(tg[k])?loc(tg[k]):'';
+    $('#ou-'+k).textContent=C.overUnder(tot[k],tg[k]);
+  });
+  var wc=C.weightChange(state.days,d,c.wt), wt=C.weightTotal(state.days,d,c.wt);
+  $('#wch').textContent=wc?wc+' lb':'\u2014'; $('#wtot').textContent=wt?wt+' lb':'\u2014';
+  var chip=$('.chip[data-day="'+d+'"]'); if(chip)chip.classList.toggle('has',hasData(d));
+}
+
+/* ---------- summary ---------- */
+var CW=340,CH=170;
+function axes(min,max,L,R,T,B,Y,X,fmt){
+  var s='';
+  for(var g=0;g<=3;g++){ var v=min+(max-min)*g/3, y=Y(v); s+='<line x1="'+L+'" x2="'+(CW-R)+'" y1="'+y+'" y2="'+y+'" stroke="#DADADA"/><text x="'+(L-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#555555">'+fmt(v)+'</text>'; }
+  [1,8,15,22,31].forEach(function(d){ s+='<text x="'+X(d)+'" y="'+(CH-8)+'" text-anchor="middle" font-size="10" fill="#555555">'+d+'</text>'; });
+  return s;
+}
+function weightChart(wp){
+  if(!wp.length)return '<p class="small" style="margin:8px 0 0">Enter a morning weight on any day to see your trend.</p>';
+  var L=36,R=10,T=12,B=26, start=C.n(state.calc.wt);
+  var ys=wp.map(function(p){return p.y;}); if(isFinite(start))ys.push(start);
+  var min=Math.min.apply(null,ys), max=Math.max.apply(null,ys); if(min===max){min-=1;max+=1;} var pad=(max-min)*0.15; min-=pad; max+=pad;
+  var X=function(d){return L+(d-1)/(C.DAYS-1)*(CW-L-R);}, Y=function(v){return T+(1-(v-min)/(max-min))*(CH-T-B);};
+  var s='<svg class="chart" viewBox="0 0 '+CW+' '+CH+'" role="img" aria-label="Morning weight by day">'+axes(min,max,L,R,T,B,Y,X,function(v){return Math.round(v*10)/10;});
+  if(isFinite(start))s+='<line x1="'+L+'" x2="'+(CW-R)+'" y1="'+Y(start)+'" y2="'+Y(start)+'" stroke="#FF9600" stroke-dasharray="4 3" stroke-width="1.5"/><text x="'+(CW-R)+'" y="'+(Y(start)-4)+'" text-anchor="end" font-size="9" fill="#B96A00">starting weight</text>';
+  s+='<polyline fill="none" stroke="#AF272F" stroke-width="2.5" points="'+wp.map(function(p){return X(p.x)+','+Y(p.y);}).join(' ')+'"/>';
+  wp.forEach(function(p){ s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="3.5" fill="#AF272F"/>'; });
+  return s+'</svg>';
+}
+function calChart(cp,tg){
+  if(!cp.length)return '<p class="small" style="margin:8px 0 0">Log some meals to see your calories.</p>';
+  var L=40,R=10,T=12,B=26, ys=cp.map(function(p){return p.y;}); if(isFinite(tg))ys.push(tg);
+  var max=Math.max.apply(null,ys)*1.1||1;
+  var X=function(d){return L+(d-1)/(C.DAYS-1)*(CW-L-R);}, Y=function(v){return T+(1-v/max)*(CH-T-B);}, bw=Math.max(3,(CW-L-R)/C.DAYS-3);
+  var s='<svg class="chart" viewBox="0 0 '+CW+' '+CH+'" role="img" aria-label="Calories by day">'+axes(0,max,L,R,T,B,Y,X,function(v){return Math.round(v);});
+  cp.forEach(function(p){ s+='<rect x="'+(X(p.x)-bw/2)+'" y="'+Y(p.y)+'" width="'+bw+'" height="'+(Y(0)-Y(p.y))+'" rx="2" fill="#3FA535"/>'; });
+  if(isFinite(tg))s+='<line x1="'+L+'" x2="'+(CW-R)+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'" stroke="#FF9600" stroke-width="2" stroke-dasharray="5 3"/><text x="'+(CW-R)+'" y="'+(Y(tg)-4)+'" text-anchor="end" font-size="10" fill="#B96A00">target '+loc(tg)+'</text>';
+  return s+'</svg>';
+}
+function renderSummary(){
+  var logged=0, wp=[], cp=[], sc=0,sp=0,sca=0,sf=0,k=0;
+  for(var d=1;d<=C.DAYS;d++){
+    var o=state.days[d]; if(!o)continue;
+    if(hasData(d))logged++;
+    var w=C.n(o.weight); if(isFinite(w))wp.push({x:d,y:w});
+    var tot=C.dayTotals(o);
+    if(isFinite(tot.cal)){ cp.push({x:d,y:tot.cal}); sc+=tot.cal; k++; sp+=isFinite(tot.pro)?tot.pro:0; sca+=isFinite(tot.carb)?tot.carb:0; sf+=isFinite(tot.fat)?tot.fat:0; }
+  }
+  var t=current(), last=wp.length?wp[wp.length-1].y:NaN, start=C.n(state.calc.wt);
+  if(!isFinite(start)&&wp.length)start=wp[0].y;
+  var tw=(isFinite(last)&&isFinite(start))?C.fmtSigned(last-start)+' lb':'\u2014';
+  $('#stats').innerHTML=
+   '<div class="kv"><div class="k">Days logged</div><div class="v">'+logged+' of '+C.DAYS+'</div></div>'+
+   '<div class="kv"><div class="k">Total weight change</div><div class="v">'+tw+'</div></div>'+
+   '<div class="kv"><div class="k">Avg calories a day</div><div class="v">'+(k?loc(sc/k):'\u2014')+'</div></div>'+
+   '<div class="kv"><div class="k">Avg protein / carbs / fat</div><div class="v" style="font-size:16px">'+(k?Math.round(sp/k)+' / '+Math.round(sca/k)+' / '+Math.round(sf/k)+' g':'\u2014')+'</div></div>';
+  $('#chart-w').innerHTML=weightChart(wp);
+  $('#chart-c').innerHTML=calChart(cp,t.daily);
+}
+$('#b-csv').addEventListener('click',function(){
+  var q=function(v){ v=(v==null?'':String(v)); return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  var rows=[['Day','Date','Morning weight (lb)','Change vs yesterday (lb)','Breakfast','Lunch','Snack 1','Dinner','Snack 2','Calories','Protein g','Carbs g','Fat g','Water cups','Sleep hours','How I felt (1-10)','Notes']];
+  for(var d=1;d<=C.DAYS;d++){ if(!hasData(d))continue; var o=dayObj(d), tot=C.dayTotals(o);
+    rows.push([d,o.date||'',o.weight||'',C.weightChange(state.days,d,state.calc.wt)].concat(C.MEALS.map(function(m){return (o.m[m]&&o.m[m].food)||'';}),
+      [isFinite(tot.cal)?tot.cal:'',isFinite(tot.pro)?tot.pro:'',isFinite(tot.carb)?tot.carb:'',isFinite(tot.fat)?tot.fat:'',o.w.filter(Boolean).length,o.sleep||'',o.felt||'',o.notes||''])); }
+  var blob=new Blob([rows.map(function(r){return r.map(q).join(',');}).join('\r\n')],{type:'text/csv'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='travis-tigers-food-log.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+$('#b-reset').addEventListener('click',function(){ $('#modal').classList.add('on'); $('#m-no').focus(); });
+$('#m-no').addEventListener('click',function(){ $('#modal').classList.remove('on'); });
+$('#m-yes').addEventListener('click',function(){
+  clearTimeout(saveT);
+  try{ window.localStorage.removeItem(KEY); }catch(e){}
+  state={calc:{act:'1.725',goal:''},days:{},cur:1,tab:'calc',firstUse:Date.now(),welcomeSeen:true};
+  $('#modal').classList.remove('on');
+  $$('[data-c]').forEach(function(el){ if(el.type==='radio')el.checked=false; else el.value=''; });
+  $('#c-act').value='1.725'; $('#c-goal').value='';
+  updateCalc(); refreshChips(); $('#daybody').innerHTML=''; updateBanner(); updateBackupInfo(); renderSummary();
+  $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-calc');});
+  $$('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go==='calc');});
+  window.scrollTo(0,0);
+});
+
+/* ---------- backup, restore, reminder, welcome ---------- */
+var WEEK=7*24*3600*1000;
+function dl(name,text,mime){
+  var blob=new Blob([text],{type:mime});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+}
+function ymd(t){ var d=new Date(t); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function hasUserData(){
+  var c=state.calc; if(c.name||c.age||c.sex||c.wt||c.gw||c.ft||c.inch||c.goal)return true;
+  for(var d=1;d<=C.DAYS;d++)if(hasData(d))return true; return false;
+}
+function updateBackupInfo(){
+  $('#bk-last').textContent=state.lastBackup?new Date(state.lastBackup).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'never';
+}
+function updateBanner(){
+  var b=$('#bkbanner'), now=Date.now();
+  var ref=state.lastBackup||state.firstUse||now, days=Math.floor((now-ref)/86400000);
+  var show=hasUserData()&&(now-ref>=WEEK)&&(!state.snoozeUntil||now>=state.snoozeUntil);
+  b.classList.toggle('hide',!show);
+  if(show){
+    $('#bk-title').textContent='Time to save a backup';
+    $('#bk-text').textContent=state.lastBackup?'It has been '+days+' days since your last backup. Saving one takes a few seconds.':'You have not saved a backup yet. Saving one takes a few seconds, and protects your log if you lose your phone or clear your browser.';
+  }
+}
+function saveBackup(){
+  clearTimeout(saveT); saveNow();
+  var now=Date.now();
+  dl('travis-tigers-backup-'+ymd(now)+'.json',JSON.stringify(C.buildBackup(state,now),null,1),'application/json');
+  state.lastBackup=now; state.snoozeUntil=0; saveNow();
+  updateBanner(); updateBackupInfo();
+  var ok=$('#bk-ok'); ok.textContent='Backup file saved. Look in your Downloads or Files app, and keep it somewhere safe.'; ok.classList.remove('hide');
+}
+$('#b-json').addEventListener('click',saveBackup);
+$('#bk-now').addEventListener('click',function(){ saveBackup(); go('sum'); });
+$('#bk-later').addEventListener('click',function(){ state.snoozeUntil=Date.now()+24*3600*1000; save(); updateBanner(); });
+
+var pending=null;
+function rsMsg(text,good){ var m=$('#rs-msg'); m.textContent=text; m.className=text?(good?'okmsg':'errmsg'):'hide'; }
+$('#b-restore').addEventListener('click',function(){ rsMsg(''); $('#f-restore').value=''; $('#f-restore').click(); });
+$('#f-restore').addEventListener('change',function(){
+  var f=this.files&&this.files[0]; this.value=''; if(!f)return;
+  if(f.size>5*1024*1024){ rsMsg('That file is too big to be a backup.'); return; }
+  var r=new FileReader();
+  r.onload=function(){
+    var res=C.parseBackup(String(r.result||''));
+    if(!res.ok){ rsMsg(res.reason==='csv'?'That is the spreadsheet copy, which cannot be restored. Pick the backup file that ends in .json.':'That file is not a Travis Tigers tracker backup. Pick the file named travis-tigers-backup-....json.'); return; }
+    pending=res;
+    var when=res.exportedAt?new Date(res.exportedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'an earlier date';
+    $('#m2-p').textContent='This will replace everything on this phone with the backup saved on '+when+' ('+res.dayCount+' day'+(res.dayCount===1?'':'s')+' of log). It cannot be undone.';
+    $('#modal2').classList.add('on'); $('#m2-no').focus();
+  };
+  r.onerror=function(){ rsMsg('Could not read that file.'); };
+  r.readAsText(f);
+});
+$('#m2-no').addEventListener('click',function(){ pending=null; $('#modal2').classList.remove('on'); });
+$('#m2-yes').addEventListener('click',function(){
+  $('#modal2').classList.remove('on'); if(!pending)return;
+  var d=pending.data; pending=null;
+  clearTimeout(saveT);
+  state={calc:d.calc,days:d.days,cur:d.cur,tab:'sum',firstUse:state.firstUse||Date.now(),lastBackup:Date.now(),welcomeSeen:true};
+  if(state.calc.act==null||state.calc.act==='')state.calc.act='1.725';
+  if(state.calc.goal==null)state.calc.goal='';
+  saveNow();
+  $$('[data-c]').forEach(function(el){ if(el.type==='radio')el.checked=false; else el.value=''; });
+  loadCalcInputs(); updateCalc(); refreshChips(); renderSummary(); updateBanner(); updateBackupInfo();
+  rsMsg('Restored! Your calculator and food log are back.',true);
+});
+
+function openWelcome(){ $('#welcome').classList.add('on'); $('#w-ok').focus(); }
+function closeWelcome(){ $('#welcome').classList.remove('on'); state.welcomeSeen=true; save(); }
+function showSafe(){ go('guide'); var s=$('#safe'); s.open=true; s.scrollIntoView(); }
+$('#w-ok').addEventListener('click',closeWelcome);
+$('#w-steps').addEventListener('click',function(){ closeWelcome(); showSafe(); });
+$('#show-welcome').addEventListener('click',openWelcome);
+$('#f-safe').addEventListener('click',function(e){ e.preventDefault(); showSafe(); });
+
+/* ---------- guide content (from the PDF) ---------- */
+var FOODS=[
+ ['PROTEIN FOODS','#AF272F',[['Chicken breast, cooked, 3 oz',26,0],['Turkey, roasted, 3 oz',25,0],['Deli turkey, 3 oz',18,1],['Lean beef (93%), cooked, 3 oz',23,0],['Salmon, cooked, 3 oz',22,0],['Tuna, canned in water, 3 oz',20,0],['Eggs, 2 large',12,1],['Greek yogurt, plain, 1 cup',20,8],['Cottage cheese, 2%, 1 cup',25,8],['Cheddar or string cheese, 1 oz',7,1],['Milk, 2%, 1 cup',8,12],['Tofu, firm, 4 oz',11,2],['Black beans, cooked, \u00bd cup',8,20],['Lentils, cooked, \u00bd cup',9,20],['Edamame, shelled, \u00bd cup',9,7],['Peanut butter, 2 Tbsp',8,6]]],
+ ['CARBS AND GRAINS','#B96A00',[['Oats, dry, \u00bd cup (\u2248 1 cup cooked)',5,27],['Brown or white rice, cooked, 1 cup',4,45],['Pasta, cooked, 1 cup',8,43],['Quinoa, cooked, 1 cup',8,39],['Whole-wheat bread, 1 slice',4,15],['Flour tortilla, 8-inch',4,26],['Corn tortillas, 2 small (6-inch)',3,22],['Baked potato, medium, with skin',4,37],['Sweet potato, medium',2,26],['Whole-grain crackers, about 1 oz',3,20]]],
+ ['FRUITS AND VEGETABLES','#3FA535',[['Banana, medium',1,27],['Apple, medium',0,25],['Orange, medium',1,15],['Berries, 1 cup',1,15],['Grapes, 1 cup',1,27],['Baby carrots, 1 cup',1,12],['Broccoli, 1 cup cooked',4,11],['Salad greens, 2 cups',1,2]]],
+ ['HEALTHY FATS','#000000',[['Avocado, \u00bd medium',2,6],['Almonds, 1 oz (about 23)',6,6],['Walnuts, 1 oz',4,4],['Sunflower or pumpkin seeds, 1 oz',6,5],['Olive oil, 1 Tbsp',0,0]]],
+ ['DRINKS AND HYDRATION','#3FA535',[['Water, any amount',0,0],['Milk, 2%, 1 cup',8,12],['Chocolate milk, 1 cup',8,26],['100% fruit juice, 1 cup',2,26]]]
+];
+var BFASTS=[
+ ['Eggs, toast and fruit','About 10 minutes','2 eggs, 2 slices whole-wheat toast, 1 medium banana, 1 cup 2% milk.',29,70],
+ ['Greek yogurt parfait','About 5 minutes','1 cup plain Greek yogurt, 1 cup berries, \u00bc cup granola. Skip sweetened yogurt; add a drizzle of honey only if you need the extra carbs.',25,40],
+ ['Overnight oats','5 minutes the night before','\u00bd cup dry oats, 1 cup milk, \u00bd cup plain Greek yogurt, \u00bd banana, 1 Tbsp peanut butter. Stir, chill overnight, eat cold or warm.',28,60],
+ ['Breakfast burrito','About 10 minutes, or make ahead','2 eggs, \u2153 cup black beans, 1 oz cheese, 8-inch tortilla, salsa. Wrap in foil and reheat, or eat at room temperature.',28,40],
+ ['Peanut-butter banana toast','About 5 minutes','2 slices whole-wheat toast, 2 Tbsp peanut butter, 1 banana, 1 cup milk. Use sunflower butter if you need a nut-free version.',25,75],
+ ['Cottage cheese bowl','About 5 minutes','1 cup cottage cheese, 1 cup pineapple or berries, 1 slice whole-wheat toast.',30,40],
+ ['Leftover dinner','About 2 minutes to reheat','3 oz chicken (or other leftover protein), 1 cup rice or pasta, a piece of fruit. Last night\u2019s dinner is a great breakfast.',30,60],
+ ['Kitchen-sink smoothie','About 5 minutes','1 cup milk, \u00bd cup plain Greek yogurt, 1 banana, 1 Tbsp peanut butter. Blend. Add a handful of oats if you want more carbs.',25,45]
+];
+var LUNCHES=[
+ ['Turkey and cheese sandwich','Night-before friendly','3 oz deli turkey, 1 oz cheese, 2 slices whole-wheat bread, 1 apple, 1 cup baby carrots. Add mustard or a light spread.',34,55],
+ ['Chicken wrap','Use last night\u2019s chicken','3 oz leftover chicken, 8-inch tortilla, 1 oz cheese, spinach and salsa, 1 cup grapes, one 5.3 oz cup of plain Greek yogurt.',45,50],
+ ['Pasta salad with chicken','Tastes good cold','1 cup cooked pasta, 3 oz diced chicken, olive oil, chopped vegetables (cucumber, tomato, broccoli), 1 orange.',35,65],
+ ['Bento snack-plate lunch','No reheating needed','2 hard-boiled eggs, 1 string cheese, about 1 oz whole-grain crackers, 1 cup grapes, baby carrots, \u00bc cup hummus.',30,60],
+ ['Bean and cheese burrito','Vegetarian and nut-free','8-inch tortilla, \u00bd cup black beans, 1 oz cheese, salsa, 1 orange, one 5.3 oz cup of plain Greek yogurt.',35,70],
+ ['Tuna sandwich or pita','Keep it cold','3 oz tuna mixed with a spoon of Greek yogurt or mayo, 2 slices bread or 1 pita, cucumber slices, 1 apple.',30,55],
+ ['Cold rice bowl','Great at room temperature','1 cup cooked rice, 3 oz chicken (or \u00bd cup beans), corn, salsa, 1 oz cheese. Pack a fork and an ice pack.',35,60],
+ ['Turkey roll-ups','Easy to pack in a box','3 oz turkey rolled with cheese, whole-grain crackers or a pita, 1 cup berries, one 5.3 oz cup of plain Greek yogurt.',40,45]
+];
+function ideas(list,color){ return list.map(function(b,i){ return '<div class="idea" style="--cc:'+color+'"><h4><span class="n">'+(i+1)+'</span>'+b[0]+'</h4><div class="t">'+b[1]+'</div><div>'+b[2]+'</div><div class="g">About '+b[3]+' g protein \u00b7 '+b[4]+' g carbs</div></div>'; }).join(''); }
+function renderGuide(){
+  $('#foods').innerHTML='<p class="small">Grams are approximate, per ready-to-eat serving. Numbers are rounded from typical USDA-style servings. Brands, cuts and cooking methods vary, so treat them as a close estimate. When a package has a label, use the label. Flavored yogurt, sweetened drinks and granola often have more carbs than the plain versions below.</p>'+
+   FOODS.map(function(g){ return '<div style="font-weight:800;font-size:13px;letter-spacing:.8px;color:'+g[1]+'">'+g[0]+'</div><table class="food" style="--cc:'+g[1]+'"><thead><tr><th>Food and serving</th><th>Protein</th><th>Carbs</th></tr></thead><tbody>'+g[2].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+' g</td><td>'+r[2]+' g</td></tr>';}).join('')+'</tbody></table>'; }).join('')+
+   '<p><b style="color:var(--purple)">READING THE LIST</b><br>Three ounces of cooked meat is about the size of a deck of cards, or the palm of your hand. A tablespoon is about the tip of your thumb. Beans, milk and yogurt count toward both protein and carbs, and that is a good thing. Juice and sports drinks add carbs quickly; keep juice to a small glass, and save sports drinks for very long or very hot practices. Water is the everyday drink.</p>'+
+   '<p><b style="color:#2C7A24">BUILD A PLATE</b></p><ul><li><b>Every meal:</b> a protein food, a carb (grain, fruit, potato or milk), a vegetable when you can, and water.</li><li><b>Snacks can be smaller:</b> fruit and cheese, yogurt, crackers, or chocolate milk after practice.</li><li>If you are still hungry after a meal, add more food. Hunger is a useful signal, especially on pool days.</li></ul>'+
+   '<p><b style="color:#B96A00">KEEP THESE ON HAND</b><br>Eggs, milk, plain Greek yogurt, cottage cheese, cheese sticks, bread or tortillas, oats, rice or pasta, bananas and apples, berries (fresh or frozen), baby carrots, peanut or sunflower butter, canned tuna or beans, and leftover chicken. Frozen chicken and frozen fruit count as whole foods and save time. Shop once a week with this list, and pack lunches the night before.</p>';
+  $('#bfasts').innerHTML='<p class="small">Eight ideas you can make in 10 minutes or less. Mix and match to hit your numbers. These plates are starting points of roughly 400\u2013700 calories. Your calorie target may be much bigger, so add a second helping, extra fruit, a glass of milk or a snack to match your numbers. Younger or smaller athletes can start with less. Grams are rough, and prep times assume the ingredients are already in the kitchen.</p>'+ideas(BFASTS,'#B96A00')+
+   '<p><b style="color:#B96A00">BREAKFAST CUES</b></p><ul><li>Put a <b>protein</b> (eggs, yogurt, cottage cheese, leftovers, milk) on the plate every morning.</li><li>If mornings are rushed, set up overnight oats, a burrito or a yogurt cup the night before.</li><li>A glass of milk is a quiet way to add about 8 g of protein and 12 g of carbs.</li></ul>';
+  $('#lunches').innerHTML='<p class="small">Cold-friendly, ice-pack ready, and built to last until afternoon practice. Pack these the night before when you can. Use a small ice pack for meat, yogurt, cheese and tuna. Check your school\u2019s nut policy; every lunch below has a nut-free version if you skip peanut butter and packed nuts. Grams are for the packed meal as written. If your school sells milk, add about 8 g protein and 12 g carbs. Add snacks, fruit or a second sandwich if your calorie target is big.</p>'+ideas(LUNCHES,'#AF272F')+
+   '<p><b style="color:var(--purple)">PACKING CUES</b></p><ul><li>A <b>frozen water bottle</b> works as an ice pack and is a cold drink by lunch.</li><li>Leftovers from dinner are often the easiest high-protein lunch. Pack them before you go to bed.</li><li>If you buy lunch at school, look for a protein (chicken, milk, yogurt, beans or a sandwich) and add fruit from home if you need it.</li></ul>';
+}
+
+/* ---------- init ---------- */
+buildChips(); renderGuide(); renderExample(); loadCalcInputs(); updateCalc(); refreshChips();
+try{ window.localStorage.setItem(KEY+'_t','1'); window.localStorage.removeItem(KEY+'_t'); }catch(e){ memOnly=true; $('#nostore').classList.remove('hide'); }
+if(memOnly)$('#nostore').classList.remove('hide');
+window.__tracker={state:function(){return state;},go:go};
+if(state.tab&&state.tab!=='calc')go(state.tab);
+updateBanner(); updateBackupInfo();
+if(!state.welcomeSeen)openWelcome();
+save();
+try{ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist(); }catch(e){}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+})();
+</script>
+</body>
+</html>
